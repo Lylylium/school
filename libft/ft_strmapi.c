@@ -5,43 +5,54 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: manguyen <manguyen@student.42lausanne.ch>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 15:31:29 by manguyen          #+#    #+#             */
-/*   Updated: 2026/11/19 16:03:42 by manguyen         ###   ########.ch       */
+/*   Created: 2026/11/27 12:58:47 by manguyen          #+#    #+#             */
+/*   Updated: 2026/11/27 13:00:10 by manguyen         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
 
-char f(unsigned int i, char c)
+// static char	f(unsigned int n, char c)
+// {
+// 	if (n > 1000)
+// 		return (0);
+// 	if (c > 96 && c < 123)
+// 		return (c - 32);
+// 	return (c);
+// }
+
+static char	*ft_mal(char const *str)
 {
-	char str;
-	str = c + 1;
-	return (str);
+	int		len;
+	char	*tab;
+
+	len = ft_strlen((char *) str) + 1;
+	tab = malloc(len * sizeof(char));
+	return (tab);
 }
 
-char	*ft_strmapi(char const *s, char(*f)(unsigned int, char))
+char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 {
 	int		i;
 	char	*res;
 
-	i = 0;
-	res = malloc(ft_strlen((char *)s + 1) * sizeof(char));
-	if 	(!res)
+	res = ft_mal(s);
+	if (!res)
 		return (NULL);
-	while (s[i++])
-		res[i] = f(s[i]);
+	i = 0;
+	while (s[i])
+	{
+		res[i] = f(i, s[i]);
+		i++;
+	}
 	return (res);
 }
+
 // int	main(void)
 // {
-// 	char	*str = "bonjour hey";
-// 	printf("strmapi = %s", ft_strmapi(str, *ft_isalpha()));
+// 	char	*str1 = "Coucou LA famille";
+// 	char	*str2 = ft_strmapi(str1, f);
+//	
+// 	printf("New string = %s\n", str2);
 // 	return (0);
 // }
-
-int main()
-{
-	char str1[] = "abc";
-	char* str2;
-	str2 = ft_strmapi(str1, *f);
-	printf("%s\n", str2);
-}

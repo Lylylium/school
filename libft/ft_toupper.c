@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_toupper.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: manguyen <manguyen@student.42lausanne.c    +#+  +:+       +#+        */
+/*   By: manguyen <manguyen@student.42lausanne.ch>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/21 12:12:29 by manguyen          #+#    #+#             */
-/*   Updated: 2026/10/28 14:11:56 by manguyen         ###   ########.fr       */
+/*   Created: 2026/11/27 12:27:47 by manguyen          #+#    #+#             */
+/*   Updated: 2026/11/27 12:27:47 by manguyen         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_toupper(int c)
+int	ft_toupper(char c)
 {
 	if (c > 96 && c < 123)
 		return (c - 32);
