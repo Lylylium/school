@@ -1,5 +1,10 @@
 #include "libft.h"
 
+
+!!!! essayer avec substr !!!!
+
+
+
 static int	ft_count_word(char const *s, char c)
 {
 	int	i;
