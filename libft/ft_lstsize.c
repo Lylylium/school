@@ -5,20 +5,23 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: manguyen <manguyen@student.42lausanne.ch>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 18:22:45 by manguyen          #+#    #+#             */
-/*   Updated: 2026/11/27 18:23:13 by manguyen         ###   ########.ch       */
+/*   Created: 2026/11/27 18:43:05 by manguyen          #+#    #+#             */
+/*   Updated: 2026/11/27 18:43:53 by manguyen         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
 
 unsigned int	ft_lstsize(t_list *lst)
 {
 	int	len;
+	t_list	*temp;
 
 	len = 0;
-	while (lst != NULL)
+	temp = lst;
+	while (temp != NULL)
 	{
-		lst = lst->next;
+		temp = temp->next;
 		len++;
 	}
 	return (len);
